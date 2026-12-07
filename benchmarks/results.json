@@ -1,0 +1,1521 @@
+{
+  "corpus_passages": 16,
+  "question_count": 20,
+  "top_k": 3,
+  "questions_sha256": "2f8737358aa56901db4c132fef86201b08df62cde2bda5abd6e73138ca4c6446",
+  "embedding_model": "nomic-embed-text:latest",
+  "answer_model": "qwen2.5:1.5b-instruct",
+  "methods": {
+    "keyword": {
+      "evidence_cases": 15,
+      "all_required_at_3": 9,
+      "gold_passages_found": 12,
+      "gold_passages_total": 18,
+      "mrr_at_3": 0.6556,
+      "exact_answers": 14,
+      "correct_abstentions": 5,
+      "abstention_cases": 5,
+      "model_selected": 0,
+      "model_fallbacks": 0,
+      "cases": [
+        {
+          "id": "I01",
+          "question": "What happened when the inventory sync ran?",
+          "required": [
+            "inventory-log#observation"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-runbook#recovery",
+            "inventory-note#note-catalog",
+            "inventory-log#note-watermark"
+          ],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": false
+        },
+        {
+          "id": "I02",
+          "question": "Where should I start investigating the inventory sync?",
+          "required": [
+            "inventory-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-runbook#check",
+            "inventory-runbook#recovery",
+            "inventory-note#note-catalog"
+          ],
+          "cited": [
+            "inventory-runbook#check"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I03",
+          "question": "How can we resume the inventory sync once the supplier is reachable?",
+          "required": [
+            "inventory-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-runbook#recovery",
+            "inventory-note#note-alert",
+            "inventory-runbook#check"
+          ],
+          "cited": [
+            "inventory-runbook#recovery"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I04",
+          "question": "What went wrong with the inventory sync, and what should I check first?",
+          "required": [
+            "inventory-log#observation",
+            "inventory-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-runbook#check",
+            "inventory-note#note-alert",
+            "inventory-runbook#recovery"
+          ],
+          "cited": [
+            "inventory-runbook#check"
+          ],
+          "first_gold_rank": 1,
+          "status": "partial",
+          "mode": "extractive",
+          "answer_pass": false
+        },
+        {
+          "id": "I05",
+          "question": "Why did the inventory sync stop?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [
+            "inventory-log#note-watermark",
+            "inventory-note#note-alert",
+            "inventory-log#observation"
+          ],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I06",
+          "question": "What error did the inventory sync report, and what was the cause?",
+          "required": [
+            "inventory-log#observation"
+          ],
+          "expected_status": "partial",
+          "retrieved": [
+            "inventory-log#observation",
+            "inventory-log#note-watermark",
+            "inventory-note#note-alert"
+          ],
+          "cited": [
+            "inventory-log#observation"
+          ],
+          "first_gold_rank": 1,
+          "status": "partial",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I07",
+          "question": "What does the inventory sync cost to run?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "B01",
+          "question": "What did the billing export report before publishing?",
+          "required": [
+            "billing-log#observation"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-log#note-counters",
+            "billing-log#observation",
+            "billing-runbook#recovery"
+          ],
+          "cited": [
+            "billing-log#observation"
+          ],
+          "first_gold_rank": 2,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "B02",
+          "question": "Why did the billing export omit the currency field?",
+          "required": [
+            "billing-incident#diagnosis"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-incident#diagnosis",
+            "billing-runbook#check",
+            "billing-log#observation"
+          ],
+          "cited": [
+            "billing-incident#diagnosis"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "B03",
+          "question": "What should I inspect first for the billing export?",
+          "required": [
+            "billing-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-log#observation",
+            "billing-log#note-counters",
+            "billing-runbook#recovery"
+          ],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": false
+        },
+        {
+          "id": "B04",
+          "question": "Is there a way to rerun the billing export for just the affected period?",
+          "required": [
+            "billing-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-runbook#recovery",
+            "billing-incident#diagnosis",
+            "billing-log#note-counters"
+          ],
+          "cited": [
+            "billing-runbook#recovery"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "B05",
+          "question": "What triggered the billing export issue and what should I check?",
+          "required": [
+            "billing-incident#diagnosis",
+            "billing-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-runbook#check",
+            "billing-log#note-counters",
+            "billing-runbook#recovery"
+          ],
+          "cited": [
+            "billing-runbook#check"
+          ],
+          "first_gold_rank": 1,
+          "status": "partial",
+          "mode": "extractive",
+          "answer_pass": false
+        },
+        {
+          "id": "B06",
+          "question": "What is the billing export team's on-call phone number?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "S01",
+          "question": "What happened during the settlement rollup merge?",
+          "required": [
+            "settlement-log#observation"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-log#observation",
+            "settlement-runbook#check",
+            "settlement-log#note-batch"
+          ],
+          "cited": [
+            "settlement-log#observation"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "S02",
+          "question": "What led to duplicate IDs in the settlement rollup?",
+          "required": [
+            "settlement-incident#diagnosis"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-log#observation",
+            "settlement-runbook#check",
+            "settlement-log#note-batch"
+          ],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": false
+        },
+        {
+          "id": "S03",
+          "question": "What should I look at first for the settlement rollup?",
+          "required": [
+            "settlement-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-log#note-batch",
+            "settlement-log#observation",
+            "settlement-runbook#check"
+          ],
+          "cited": [
+            "settlement-runbook#check"
+          ],
+          "first_gold_rank": 3,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "S04",
+          "question": "How do we recover the settlement rollup for the affected interval?",
+          "required": [
+            "settlement-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-log#note-batch",
+            "settlement-runbook#recovery",
+            "settlement-log#observation"
+          ],
+          "cited": [
+            "settlement-runbook#recovery"
+          ],
+          "first_gold_rank": 2,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "S05",
+          "question": "What was the settlement rollup failure and how do we recover?",
+          "required": [
+            "settlement-log#observation",
+            "settlement-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-runbook#check",
+            "settlement-log#observation",
+            "settlement-incident#diagnosis"
+          ],
+          "cited": [
+            "settlement-log#observation"
+          ],
+          "first_gold_rank": 2,
+          "status": "partial",
+          "mode": "extractive",
+          "answer_pass": false
+        },
+        {
+          "id": "U01",
+          "question": "What should I check for the customer import job?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "U02",
+          "question": "What happened with the inventory sync and the settlement rollup?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        }
+      ]
+    },
+    "semantic": {
+      "evidence_cases": 15,
+      "all_required_at_3": 13,
+      "gold_passages_found": 15,
+      "gold_passages_total": 18,
+      "mrr_at_3": 0.7667,
+      "exact_answers": 18,
+      "correct_abstentions": 5,
+      "abstention_cases": 5,
+      "model_selected": 0,
+      "model_fallbacks": 0,
+      "cases": [
+        {
+          "id": "I01",
+          "question": "What happened when the inventory sync ran?",
+          "required": [
+            "inventory-log#observation"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-log#observation",
+            "inventory-runbook#recovery",
+            "inventory-note#note-alert"
+          ],
+          "cited": [
+            "inventory-log#observation"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I02",
+          "question": "Where should I start investigating the inventory sync?",
+          "required": [
+            "inventory-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-runbook#recovery",
+            "inventory-runbook#check",
+            "inventory-note#note-catalog"
+          ],
+          "cited": [
+            "inventory-runbook#check"
+          ],
+          "first_gold_rank": 2,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I03",
+          "question": "How can we resume the inventory sync once the supplier is reachable?",
+          "required": [
+            "inventory-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-runbook#recovery",
+            "inventory-runbook#check",
+            "inventory-log#observation"
+          ],
+          "cited": [
+            "inventory-runbook#recovery"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I04",
+          "question": "What went wrong with the inventory sync, and what should I check first?",
+          "required": [
+            "inventory-log#observation",
+            "inventory-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-runbook#recovery",
+            "inventory-runbook#check",
+            "inventory-log#observation"
+          ],
+          "cited": [
+            "inventory-log#observation",
+            "inventory-runbook#check"
+          ],
+          "first_gold_rank": 2,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I05",
+          "question": "Why did the inventory sync stop?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [
+            "inventory-runbook#recovery",
+            "inventory-log#observation",
+            "inventory-note#note-alert"
+          ],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I06",
+          "question": "What error did the inventory sync report, and what was the cause?",
+          "required": [
+            "inventory-log#observation"
+          ],
+          "expected_status": "partial",
+          "retrieved": [
+            "inventory-log#observation",
+            "inventory-log#note-watermark",
+            "inventory-runbook#recovery"
+          ],
+          "cited": [
+            "inventory-log#observation"
+          ],
+          "first_gold_rank": 1,
+          "status": "partial",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I07",
+          "question": "What does the inventory sync cost to run?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "B01",
+          "question": "What did the billing export report before publishing?",
+          "required": [
+            "billing-log#observation"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-log#note-counters",
+            "billing-log#observation",
+            "billing-runbook#recovery"
+          ],
+          "cited": [
+            "billing-log#observation"
+          ],
+          "first_gold_rank": 2,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "B02",
+          "question": "Why did the billing export omit the currency field?",
+          "required": [
+            "billing-incident#diagnosis"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-incident#diagnosis",
+            "billing-runbook#check",
+            "billing-log#observation"
+          ],
+          "cited": [
+            "billing-incident#diagnosis"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "B03",
+          "question": "What should I inspect first for the billing export?",
+          "required": [
+            "billing-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-runbook#check",
+            "billing-log#note-counters",
+            "billing-runbook#recovery"
+          ],
+          "cited": [
+            "billing-runbook#check"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "B04",
+          "question": "Is there a way to rerun the billing export for just the affected period?",
+          "required": [
+            "billing-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-runbook#recovery",
+            "billing-log#observation",
+            "billing-incident#diagnosis"
+          ],
+          "cited": [
+            "billing-runbook#recovery"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "B05",
+          "question": "What triggered the billing export issue and what should I check?",
+          "required": [
+            "billing-incident#diagnosis",
+            "billing-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-log#observation",
+            "billing-runbook#recovery",
+            "billing-log#note-counters"
+          ],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": false
+        },
+        {
+          "id": "B06",
+          "question": "What is the billing export team's on-call phone number?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "S01",
+          "question": "What happened during the settlement rollup merge?",
+          "required": [
+            "settlement-log#observation"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-log#observation",
+            "settlement-runbook#recovery",
+            "settlement-incident#diagnosis"
+          ],
+          "cited": [
+            "settlement-log#observation"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "S02",
+          "question": "What led to duplicate IDs in the settlement rollup?",
+          "required": [
+            "settlement-incident#diagnosis"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-log#observation",
+            "settlement-runbook#recovery",
+            "settlement-runbook#check"
+          ],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": false
+        },
+        {
+          "id": "S03",
+          "question": "What should I look at first for the settlement rollup?",
+          "required": [
+            "settlement-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-runbook#check",
+            "settlement-runbook#recovery",
+            "settlement-incident#diagnosis"
+          ],
+          "cited": [
+            "settlement-runbook#check"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "S04",
+          "question": "How do we recover the settlement rollup for the affected interval?",
+          "required": [
+            "settlement-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-runbook#recovery",
+            "settlement-runbook#check",
+            "settlement-incident#diagnosis"
+          ],
+          "cited": [
+            "settlement-runbook#recovery"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "S05",
+          "question": "What was the settlement rollup failure and how do we recover?",
+          "required": [
+            "settlement-log#observation",
+            "settlement-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-runbook#recovery",
+            "settlement-log#observation",
+            "settlement-incident#diagnosis"
+          ],
+          "cited": [
+            "settlement-log#observation",
+            "settlement-runbook#recovery"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "U01",
+          "question": "What should I check for the customer import job?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "U02",
+          "question": "What happened with the inventory sync and the settlement rollup?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        }
+      ]
+    },
+    "hybrid_extractive": {
+      "evidence_cases": 15,
+      "all_required_at_3": 12,
+      "gold_passages_found": 15,
+      "gold_passages_total": 18,
+      "mrr_at_3": 0.7889,
+      "exact_answers": 17,
+      "correct_abstentions": 5,
+      "abstention_cases": 5,
+      "model_selected": 0,
+      "model_fallbacks": 0,
+      "cases": [
+        {
+          "id": "I01",
+          "question": "What happened when the inventory sync ran?",
+          "required": [
+            "inventory-log#observation"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-runbook#recovery",
+            "inventory-log#observation",
+            "inventory-note#note-catalog"
+          ],
+          "cited": [
+            "inventory-log#observation"
+          ],
+          "first_gold_rank": 2,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I02",
+          "question": "Where should I start investigating the inventory sync?",
+          "required": [
+            "inventory-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-runbook#check",
+            "inventory-runbook#recovery",
+            "inventory-note#note-catalog"
+          ],
+          "cited": [
+            "inventory-runbook#check"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I03",
+          "question": "How can we resume the inventory sync once the supplier is reachable?",
+          "required": [
+            "inventory-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-runbook#recovery",
+            "inventory-runbook#check",
+            "inventory-note#note-alert"
+          ],
+          "cited": [
+            "inventory-runbook#recovery"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I04",
+          "question": "What went wrong with the inventory sync, and what should I check first?",
+          "required": [
+            "inventory-log#observation",
+            "inventory-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-runbook#check",
+            "inventory-runbook#recovery",
+            "inventory-note#note-alert"
+          ],
+          "cited": [
+            "inventory-runbook#check"
+          ],
+          "first_gold_rank": 1,
+          "status": "partial",
+          "mode": "extractive",
+          "answer_pass": false
+        },
+        {
+          "id": "I05",
+          "question": "Why did the inventory sync stop?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [
+            "inventory-log#note-watermark",
+            "inventory-runbook#recovery",
+            "inventory-log#observation"
+          ],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I06",
+          "question": "What error did the inventory sync report, and what was the cause?",
+          "required": [
+            "inventory-log#observation"
+          ],
+          "expected_status": "partial",
+          "retrieved": [
+            "inventory-log#observation",
+            "inventory-log#note-watermark",
+            "inventory-note#note-alert"
+          ],
+          "cited": [
+            "inventory-log#observation"
+          ],
+          "first_gold_rank": 1,
+          "status": "partial",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I07",
+          "question": "What does the inventory sync cost to run?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "B01",
+          "question": "What did the billing export report before publishing?",
+          "required": [
+            "billing-log#observation"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-log#note-counters",
+            "billing-log#observation",
+            "billing-runbook#recovery"
+          ],
+          "cited": [
+            "billing-log#observation"
+          ],
+          "first_gold_rank": 2,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "B02",
+          "question": "Why did the billing export omit the currency field?",
+          "required": [
+            "billing-incident#diagnosis"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-incident#diagnosis",
+            "billing-runbook#check",
+            "billing-log#observation"
+          ],
+          "cited": [
+            "billing-incident#diagnosis"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "B03",
+          "question": "What should I inspect first for the billing export?",
+          "required": [
+            "billing-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-log#note-counters",
+            "billing-log#observation",
+            "billing-runbook#check"
+          ],
+          "cited": [
+            "billing-runbook#check"
+          ],
+          "first_gold_rank": 3,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "B04",
+          "question": "Is there a way to rerun the billing export for just the affected period?",
+          "required": [
+            "billing-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-runbook#recovery",
+            "billing-incident#diagnosis",
+            "billing-log#observation"
+          ],
+          "cited": [
+            "billing-runbook#recovery"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "B05",
+          "question": "What triggered the billing export issue and what should I check?",
+          "required": [
+            "billing-incident#diagnosis",
+            "billing-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-log#observation",
+            "billing-runbook#check",
+            "billing-log#note-counters"
+          ],
+          "cited": [
+            "billing-runbook#check"
+          ],
+          "first_gold_rank": 2,
+          "status": "partial",
+          "mode": "extractive",
+          "answer_pass": false
+        },
+        {
+          "id": "B06",
+          "question": "What is the billing export team's on-call phone number?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "S01",
+          "question": "What happened during the settlement rollup merge?",
+          "required": [
+            "settlement-log#observation"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-log#observation",
+            "settlement-runbook#check",
+            "settlement-runbook#recovery"
+          ],
+          "cited": [
+            "settlement-log#observation"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "S02",
+          "question": "What led to duplicate IDs in the settlement rollup?",
+          "required": [
+            "settlement-incident#diagnosis"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-log#observation",
+            "settlement-runbook#check",
+            "settlement-runbook#recovery"
+          ],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": false
+        },
+        {
+          "id": "S03",
+          "question": "What should I look at first for the settlement rollup?",
+          "required": [
+            "settlement-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-runbook#check",
+            "settlement-log#note-batch",
+            "settlement-runbook#recovery"
+          ],
+          "cited": [
+            "settlement-runbook#check"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "S04",
+          "question": "How do we recover the settlement rollup for the affected interval?",
+          "required": [
+            "settlement-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-runbook#recovery",
+            "settlement-log#note-batch",
+            "settlement-runbook#check"
+          ],
+          "cited": [
+            "settlement-runbook#recovery"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "S05",
+          "question": "What was the settlement rollup failure and how do we recover?",
+          "required": [
+            "settlement-log#observation",
+            "settlement-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-log#observation",
+            "settlement-runbook#check",
+            "settlement-runbook#recovery"
+          ],
+          "cited": [
+            "settlement-log#observation",
+            "settlement-runbook#recovery"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "U01",
+          "question": "What should I check for the customer import job?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "U02",
+          "question": "What happened with the inventory sync and the settlement rollup?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        }
+      ]
+    },
+    "hybrid_model": {
+      "evidence_cases": 15,
+      "all_required_at_3": 12,
+      "gold_passages_found": 15,
+      "gold_passages_total": 18,
+      "mrr_at_3": 0.7889,
+      "exact_answers": 16,
+      "correct_abstentions": 5,
+      "abstention_cases": 5,
+      "model_selected": 14,
+      "model_fallbacks": 0,
+      "cases": [
+        {
+          "id": "I01",
+          "question": "What happened when the inventory sync ran?",
+          "required": [
+            "inventory-log#observation"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-runbook#recovery",
+            "inventory-log#observation",
+            "inventory-note#note-catalog"
+          ],
+          "cited": [
+            "inventory-log#observation"
+          ],
+          "first_gold_rank": 2,
+          "status": "answered",
+          "mode": "model_selected",
+          "answer_pass": true
+        },
+        {
+          "id": "I02",
+          "question": "Where should I start investigating the inventory sync?",
+          "required": [
+            "inventory-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-runbook#check",
+            "inventory-runbook#recovery",
+            "inventory-note#note-catalog"
+          ],
+          "cited": [
+            "inventory-runbook#check"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "model_selected",
+          "answer_pass": true
+        },
+        {
+          "id": "I03",
+          "question": "How can we resume the inventory sync once the supplier is reachable?",
+          "required": [
+            "inventory-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-runbook#recovery",
+            "inventory-runbook#check",
+            "inventory-note#note-alert"
+          ],
+          "cited": [
+            "inventory-runbook#recovery"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "model_selected",
+          "answer_pass": true
+        },
+        {
+          "id": "I04",
+          "question": "What went wrong with the inventory sync, and what should I check first?",
+          "required": [
+            "inventory-log#observation",
+            "inventory-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "inventory-runbook#check",
+            "inventory-runbook#recovery",
+            "inventory-note#note-alert"
+          ],
+          "cited": [
+            "inventory-runbook#check"
+          ],
+          "first_gold_rank": 1,
+          "status": "partial",
+          "mode": "model_selected",
+          "answer_pass": false
+        },
+        {
+          "id": "I05",
+          "question": "Why did the inventory sync stop?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [
+            "inventory-log#note-watermark",
+            "inventory-runbook#recovery",
+            "inventory-log#observation"
+          ],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "I06",
+          "question": "What error did the inventory sync report, and what was the cause?",
+          "required": [
+            "inventory-log#observation"
+          ],
+          "expected_status": "partial",
+          "retrieved": [
+            "inventory-log#observation",
+            "inventory-log#note-watermark",
+            "inventory-note#note-alert"
+          ],
+          "cited": [
+            "inventory-log#observation"
+          ],
+          "first_gold_rank": 1,
+          "status": "partial",
+          "mode": "model_selected",
+          "answer_pass": true
+        },
+        {
+          "id": "I07",
+          "question": "What does the inventory sync cost to run?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "B01",
+          "question": "What did the billing export report before publishing?",
+          "required": [
+            "billing-log#observation"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-log#note-counters",
+            "billing-log#observation",
+            "billing-runbook#recovery"
+          ],
+          "cited": [
+            "billing-log#observation"
+          ],
+          "first_gold_rank": 2,
+          "status": "answered",
+          "mode": "model_selected",
+          "answer_pass": true
+        },
+        {
+          "id": "B02",
+          "question": "Why did the billing export omit the currency field?",
+          "required": [
+            "billing-incident#diagnosis"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-incident#diagnosis",
+            "billing-runbook#check",
+            "billing-log#observation"
+          ],
+          "cited": [
+            "billing-incident#diagnosis"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "model_selected",
+          "answer_pass": true
+        },
+        {
+          "id": "B03",
+          "question": "What should I inspect first for the billing export?",
+          "required": [
+            "billing-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-log#note-counters",
+            "billing-log#observation",
+            "billing-runbook#check"
+          ],
+          "cited": [
+            "billing-runbook#check"
+          ],
+          "first_gold_rank": 3,
+          "status": "answered",
+          "mode": "model_selected",
+          "answer_pass": true
+        },
+        {
+          "id": "B04",
+          "question": "Is there a way to rerun the billing export for just the affected period?",
+          "required": [
+            "billing-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-runbook#recovery",
+            "billing-incident#diagnosis",
+            "billing-log#observation"
+          ],
+          "cited": [
+            "billing-runbook#recovery"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "model_selected",
+          "answer_pass": true
+        },
+        {
+          "id": "B05",
+          "question": "What triggered the billing export issue and what should I check?",
+          "required": [
+            "billing-incident#diagnosis",
+            "billing-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "billing-log#observation",
+            "billing-runbook#check",
+            "billing-log#note-counters"
+          ],
+          "cited": [
+            "billing-runbook#check"
+          ],
+          "first_gold_rank": 2,
+          "status": "partial",
+          "mode": "model_selected",
+          "answer_pass": false
+        },
+        {
+          "id": "B06",
+          "question": "What is the billing export team's on-call phone number?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "S01",
+          "question": "What happened during the settlement rollup merge?",
+          "required": [
+            "settlement-log#observation"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-log#observation",
+            "settlement-runbook#check",
+            "settlement-runbook#recovery"
+          ],
+          "cited": [
+            "settlement-log#observation"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "model_selected",
+          "answer_pass": true
+        },
+        {
+          "id": "S02",
+          "question": "What led to duplicate IDs in the settlement rollup?",
+          "required": [
+            "settlement-incident#diagnosis"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-log#observation",
+            "settlement-runbook#check",
+            "settlement-runbook#recovery"
+          ],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": false
+        },
+        {
+          "id": "S03",
+          "question": "What should I look at first for the settlement rollup?",
+          "required": [
+            "settlement-runbook#check"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-runbook#check",
+            "settlement-log#note-batch",
+            "settlement-runbook#recovery"
+          ],
+          "cited": [
+            "settlement-runbook#check"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "model_selected",
+          "answer_pass": true
+        },
+        {
+          "id": "S04",
+          "question": "How do we recover the settlement rollup for the affected interval?",
+          "required": [
+            "settlement-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-runbook#recovery",
+            "settlement-log#note-batch",
+            "settlement-runbook#check"
+          ],
+          "cited": [
+            "settlement-runbook#recovery"
+          ],
+          "first_gold_rank": 1,
+          "status": "answered",
+          "mode": "model_selected",
+          "answer_pass": true
+        },
+        {
+          "id": "S05",
+          "question": "What was the settlement rollup failure and how do we recover?",
+          "required": [
+            "settlement-log#observation",
+            "settlement-runbook#recovery"
+          ],
+          "expected_status": "answered",
+          "retrieved": [
+            "settlement-log#observation",
+            "settlement-runbook#check",
+            "settlement-runbook#recovery"
+          ],
+          "cited": [],
+          "first_gold_rank": 1,
+          "status": "insufficient_evidence",
+          "mode": "model_selected",
+          "answer_pass": false
+        },
+        {
+          "id": "U01",
+          "question": "What should I check for the customer import job?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        },
+        {
+          "id": "U02",
+          "question": "What happened with the inventory sync and the settlement rollup?",
+          "required": [],
+          "expected_status": "insufficient_evidence",
+          "retrieved": [],
+          "cited": [],
+          "first_gold_rank": null,
+          "status": "insufficient_evidence",
+          "mode": "extractive",
+          "answer_pass": true
+        }
+      ]
+    }
+  }
+}

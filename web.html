@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipeline Triage Copilot</title>
+  <style>
+    :root {color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #152632; background: #f2f5f6;}
+    * {box-sizing: border-box;}
+    body {margin: 0;}
+    main {width: min(100% - 2rem, 62rem); margin: 3rem auto 5rem;}
+    h1 {font-size: clamp(2rem, 6vw, 3.3rem); letter-spacing: -.055em; line-height: 1.05; margin: 0;}
+    h2 {font-size: 1.25rem; margin: 0 0 .75rem;}
+    h3 {font-size: 1rem; margin: 0;}
+    p {margin: .5rem 0;}
+    header {border-bottom: 1px solid #cdd9dc; padding-bottom: 1.25rem; margin-bottom: 1.5rem;}
+    form, section {background: #fff; border: 1px solid #cdd9dc; border-radius: .75rem; padding: 1.25rem;}
+    label {display: block; font-weight: 650;}
+    textarea, select, button {font: inherit;}
+    textarea, select {padding: .55rem; color: inherit; border: 1px solid #77909a; border-radius: .35rem; background: #fff;}
+    textarea {width: 100%; min-height: 5rem; resize: vertical;}
+    .controls {display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .75rem;}
+    button {border: 1px solid #06705e; border-radius: .4rem; color: #fff; background: #06705e; padding: .5rem 1rem; cursor: pointer;}
+    button:disabled {opacity: .55; cursor: progress;}
+    .samples {display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 1.5rem;}
+    .sample {color: #21404b; background: #f9fbfb; border-color: #b5c6cc; padding: .25rem .65rem;}
+    .results {display: grid; grid-template-columns: 3fr 2fr; gap: 1rem;}
+    .results[hidden] {display: none;}
+    .muted, small {color: #526977;}
+    .passage {border-top: 1px solid #d6e0e3; padding: .75rem 0;}
+    .passage:last-child {padding-bottom: 0;}
+    .source {font-size: .85rem; overflow-wrap: anywhere; color: #526977;}
+    #status {margin-bottom: .75rem; font-weight: 650;}
+    #missing {color: #773a12;}
+    summary {cursor: pointer;}
+    @media (max-width: 48rem) { main {margin-top: 2rem;} .results {grid-template-columns: 1fr;} }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Pipeline Triage Copilot</h1>
+      <p>Ask about a failed job in the fictional incident corpus and inspect the passages behind the answer.</p>
+      <small id="model-mode"></small>
+    </header>
+    <form id="query">
+      <label for="question">Incident question</label>
+      <textarea id="question" maxlength="600" required>What did the billing export report before publishing?</textarea>
+      <div class="controls">
+        <label for="method">Retrieval</label>
+        <select id="method"><option value="keyword">Keyword (BM25)</option></select>
+        <button id="submit" type="submit">Find evidence</button>
+      </div>
+    </form>
+    <div class="samples" aria-label="Example questions">
+      <button class="sample" type="button" data-question="Why did the inventory sync stop?">Missing cause</button>
+      <button class="sample" type="button" data-question="What triggered the billing export issue and what should I check?">Cause and check</button>
+      <button class="sample" type="button" data-question="How do we recover the settlement rollup for the affected interval?">Recovery guidance</button>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="results" id="results" hidden>
+      <section>
+        <h2>Cited answer</h2>
+        <div id="evidence"></div>
+        <p id="missing"></p>
+      </section>
+      <section>
+        <h2>Retrieved passages</h2>
+        <div id="retrieved"></div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const byId = id => document.getElementById(id);
+    const labels = {keyword: "Keyword (BM25)", semantic: "Semantic", hybrid: "Hybrid"};
+    const states = {answered: "Answered", partial: "Partial evidence", insufficient_evidence: "Insufficient evidence"};
+    const modes = {extractive: "Extractive", model_selected: "Qwen selection", extractive_fallback: "Extractive fallback"};
+    const question = byId("question");
+    const method = byId("method");
+    const submit = byId("submit");
+    const status = byId("status");
+    const results = byId("results");
+
+    function node(tag, text, className = "") {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = text;
+      return element;
+    }
+
+    function render(result) {
+      status.textContent = states[result.status] + " · " + modes[result.mode];
+      byId("evidence").replaceChildren(...result.evidence.map(({label, passage}) => {
+        const article = node("article", "", "passage");
+        article.append(node("h3", label), node("p", passage.text),
+                       node("p", passage.id + " · " + passage.path + ":" + passage.line, "source"));
+        return article;
+      }));
+      byId("missing").textContent = result.missing.length
+        ? "Missing evidence for " + result.missing.join(", ").toLowerCase() + ". " + result.message
+        : result.message;
+      byId("retrieved").replaceChildren(...result.passages.map(({passage, score}) => {
+        const details = node("details", "", "passage");
+        details.append(node("summary", passage.heading), node("p", passage.text),
+                       node("p", passage.id + " · score " + score, "source"));
+        return details;
+      }));
+      if (result.passages.length === 0) {
+        byId("retrieved").append(node("p", "No passages were retrieved for this request.", "muted"));
+      }
+      results.hidden = false;
+    }
+
+    document.querySelectorAll(".sample").forEach(button => button.addEventListener("click", () => {
+      question.value = button.dataset.question;
+      question.focus();
+    }));
+    byId("query").addEventListener("submit", async event => {
+      event.preventDefault();
+      status.textContent = "Searching the corpus…";
+      submit.disabled = true;
+      results.hidden = true;
+      try {
+        const response = await fetch("/ask", {
+          method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({question: question.value, method: method.value})
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error);
+        render(data);
+      } catch (error) {
+        status.textContent = error.message || "The local demo is unavailable.";
+      } finally {
+        submit.disabled = false;
+      }
+    });
+    fetch("/config").then(response => response.json()).then(config => {
+      method.replaceChildren(...config.methods.map(value => {
+        const option = node("option", labels[value]);
+        option.value = value;
+        return option;
+      }));
+      if (config.methods.includes("semantic")) method.value = "semantic";
+      byId("model-mode").textContent = config.model ? "Local Qwen evidence selection enabled" : "Extractive answers";
+    }).catch(() => { status.textContent = "Could not load the demo configuration."; });
+  </script>
+</body>
+</html>

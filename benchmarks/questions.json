@@ -1,0 +1,155 @@
+[
+  {
+    "id": "I01",
+    "question": "What happened when the inventory sync ran?",
+    "required": [
+      "inventory-log#observation"
+    ],
+    "status": "answered"
+  },
+  {
+    "id": "I02",
+    "question": "Where should I start investigating the inventory sync?",
+    "required": [
+      "inventory-runbook#check"
+    ],
+    "status": "answered"
+  },
+  {
+    "id": "I03",
+    "question": "How can we resume the inventory sync once the supplier is reachable?",
+    "required": [
+      "inventory-runbook#recovery"
+    ],
+    "status": "answered"
+  },
+  {
+    "id": "I04",
+    "question": "What went wrong with the inventory sync, and what should I check first?",
+    "required": [
+      "inventory-log#observation",
+      "inventory-runbook#check"
+    ],
+    "status": "answered"
+  },
+  {
+    "id": "I05",
+    "question": "Why did the inventory sync stop?",
+    "required": [],
+    "status": "insufficient_evidence"
+  },
+  {
+    "id": "I06",
+    "question": "What error did the inventory sync report, and what was the cause?",
+    "required": [
+      "inventory-log#observation"
+    ],
+    "status": "partial"
+  },
+  {
+    "id": "I07",
+    "question": "What does the inventory sync cost to run?",
+    "required": [],
+    "status": "insufficient_evidence"
+  },
+  {
+    "id": "B01",
+    "question": "What did the billing export report before publishing?",
+    "required": [
+      "billing-log#observation"
+    ],
+    "status": "answered"
+  },
+  {
+    "id": "B02",
+    "question": "Why did the billing export omit the currency field?",
+    "required": [
+      "billing-incident#diagnosis"
+    ],
+    "status": "answered"
+  },
+  {
+    "id": "B03",
+    "question": "What should I inspect first for the billing export?",
+    "required": [
+      "billing-runbook#check"
+    ],
+    "status": "answered"
+  },
+  {
+    "id": "B04",
+    "question": "Is there a way to rerun the billing export for just the affected period?",
+    "required": [
+      "billing-runbook#recovery"
+    ],
+    "status": "answered"
+  },
+  {
+    "id": "B05",
+    "question": "What triggered the billing export issue and what should I check?",
+    "required": [
+      "billing-incident#diagnosis",
+      "billing-runbook#check"
+    ],
+    "status": "answered"
+  },
+  {
+    "id": "B06",
+    "question": "What is the billing export team's on-call phone number?",
+    "required": [],
+    "status": "insufficient_evidence"
+  },
+  {
+    "id": "S01",
+    "question": "What happened during the settlement rollup merge?",
+    "required": [
+      "settlement-log#observation"
+    ],
+    "status": "answered"
+  },
+  {
+    "id": "S02",
+    "question": "What led to duplicate IDs in the settlement rollup?",
+    "required": [
+      "settlement-incident#diagnosis"
+    ],
+    "status": "answered"
+  },
+  {
+    "id": "S03",
+    "question": "What should I look at first for the settlement rollup?",
+    "required": [
+      "settlement-runbook#check"
+    ],
+    "status": "answered"
+  },
+  {
+    "id": "S04",
+    "question": "How do we recover the settlement rollup for the affected interval?",
+    "required": [
+      "settlement-runbook#recovery"
+    ],
+    "status": "answered"
+  },
+  {
+    "id": "S05",
+    "question": "What was the settlement rollup failure and how do we recover?",
+    "required": [
+      "settlement-log#observation",
+      "settlement-runbook#recovery"
+    ],
+    "status": "answered"
+  },
+  {
+    "id": "U01",
+    "question": "What should I check for the customer import job?",
+    "required": [],
+    "status": "insufficient_evidence"
+  },
+  {
+    "id": "U02",
+    "question": "What happened with the inventory sync and the settlement rollup?",
+    "required": [],
+    "status": "insufficient_evidence"
+  }
+]
