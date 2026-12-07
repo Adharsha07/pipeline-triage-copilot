@@ -143,10 +143,12 @@ class Index:
         normalized = " " + " ".join(words(question)) + " "
         return [job for job in self.jobs if f" {job.replace('-', ' ')} " in normalized]
 
-    def search(self, question, *, method="keyword", top_k=3, job=None, query_vector=None):
+    def search(self, question, *, method="keyword", top_k=3, job=None,
+               query_vector=None, candidate_ids=None):
         if method not in METHODS or not 1 <= top_k <= 10:
             raise ValueError("Choose keyword, semantic, or hybrid and a top-k between 1 and 10")
-        ids = [pid for pid, p in self.passages.items() if job is None or p.job == job]
+        ids = [pid for pid, p in self.passages.items()
+               if (job is None or p.job == job) and (candidate_ids is None or pid in candidate_ids)]
         query = set(words(question))
         keyword = {}
         for pid in ids:

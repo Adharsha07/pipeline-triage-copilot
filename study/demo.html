@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Triage Copilot | Evidence timeline</title>
+<style>
+  :root { font: 16px/1.55 system-ui, sans-serif; color: #1b2830; background: #f1f4f2; }
+  body { margin: 0; }
+  main { width: min(70rem, 100% - 2rem); margin: 3rem auto; }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.05em; line-height: 1.1; margin: .4rem 0; }
+  h2 { font-size: 1.25rem; margin: 0; }
+  h3 { font-size: 1rem; margin: .6rem 0 .25rem; }
+  p { margin: .4rem 0; }
+  form, article { border: 1px solid #c2cfc8; background: white; border-radius: .55rem; padding: 1rem; }
+  form { display: flex; flex-wrap: wrap; gap: .9rem; align-items: end; margin: 1.25rem 0; }
+  label { display: flex; flex-direction: column; gap: .2rem; font-weight: 650; }
+  input, select, button { font: inherit; border: 1px solid #657d73; border-radius: .35rem; padding: .4rem .6rem; background: white; color: inherit; }
+  button { background: #075b47; color: white; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: wait; }
+  #snapshots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+  .muted { color: #506660; }
+  .missing { color: #864212; }
+  .citation { border-top: 1px solid #dbe3df; margin-top: .85rem; padding-top: .35rem; }
+  code { overflow-wrap: anywhere; }
+  summary { cursor: pointer; }
+</style>
+<main>
+  <header>
+    <p class="muted">Pipeline Triage Copilot</p>
+    <h1>What did we know at the time?</h1>
+    <p>Compare the same fictional incident across two answer dates.</p>
+  </header>
+  <form id="comparison">
+    <label>Pipeline <select id="job" required></select></label>
+    <label>Earlier answer date <input id="before" type="date" value="2025-07-18" required></label>
+    <label>Later answer date <input id="after" type="date" value="2025-09-01" required></label>
+    <button id="submit" type="submit">Compare evidence</button>
+  </form>
+  <p id="status" role="status"></p>
+  <div id="snapshots"></div>
+</main>
+<script>
+  const el = id => document.getElementById(id);
+  const title = value => value.replaceAll("_", " ");
+  const labels = {observation: "Observed failure", diagnosis: "Documented cause", recovery: "Recovery guidance"};
+
+  function element(tag, text, className = "") {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    return node;
+  }
+
+  function snapshot(result) {
+    const card = element("article", "");
+    card.append(element("h2", "As of " + result.as_of), element("p", title(result.status), "muted"));
+    for (const [facet, citation] of Object.entries(result.citations)) {
+      const section = element("section", "", "citation");
+      section.append(element("h3", labels[facet]), element("p", citation.text),
+        element("p", citation.id + " · Published " + citation.published_on, "muted"));
+      const details = element("details", "");
+      details.append(element("summary", "Trace this citation"),
+        element("p", "Effective from " + citation.effective_from
+          + " · Effective until " + (citation.effective_until || "open")),
+        element("code", citation.sha256));
+      section.append(details);
+      card.append(section);
+    }
+    if (result.missing.length) card.append(element("p",
+      "Missing evidence: " + result.missing.map(facet => labels[facet]).join(", "), "missing"));
+    const trace = element("details", "", "citation");
+    trace.append(element("summary", "Retrieval and exclusion trace"));
+    const ranks = element("ol", "");
+    for (const hit of result.retrieved) ranks.append(element("li", hit.id));
+    trace.append(ranks);
+    for (const [reason, count] of Object.entries(result.audit.excluded)) {
+      trace.append(element("p", title(reason) + " · " + count));
+    }
+    card.append(trace);
+    return card;
+  }
+
+  const form = el("comparison");
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    el("submit").disabled = true;
+    el("status").textContent = "Retrieving evidence for both dates…";
+    el("snapshots").replaceChildren();
+    try {
+      const response = await fetch("/compare", {method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({job: el("job").value, before: el("before").value, after: el("after").value})});
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+      el("status").textContent = result.question + " Run date " + result.event + ".";
+      el("snapshots").replaceChildren(...result.snapshots.map(snapshot));
+    } catch (error) {
+      el("status").textContent = error.message;
+    } finally {
+      el("submit").disabled = false;
+    }
+  });
+  fetch("/config").then(response => response.json()).then(config => {
+    el("job").replaceChildren(...config.jobs.map(job => {
+      const option = element("option", job.replaceAll("-", " "));
+      option.value = job;
+      return option;
+    }));
+    el("job").value = "settlement-rollup";
+    form.requestSubmit();
+  }).catch(() => { el("status").textContent = "Could not load the local evidence index."; });
+</script>
+</html>
